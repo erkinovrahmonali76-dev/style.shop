@@ -202,6 +202,9 @@ async def bot_worker(bot: Bot):
                 user = await db.get(User, order.user_id)
                 if user:
                     user.points += order.points_spent
+                product = await db.get(Product, order.product_id)
+                if product:
+                    product.stock += 1
                 order.status = "rejected"
                 await db.commit()
             await message.answer(f"↩️ #{oid} rad etildi, ball qaytarildi.")
@@ -273,9 +276,10 @@ async def buy(payload: BuyInput, user: User = Depends(current_user), db: AsyncSe
         raise HTTPException(404, "Mahsulot topilmadi.")
     if product.stock < 1:
         raise HTTPException(409, "Mahsulot qolmagan.")
-    if user.points < product.points_price:
+    locked_user = await db.scalar(select(User).where(User.id == user.id).with_for_update())
+    if locked_user.points < product.points_price:
         raise HTTPException(400, "Ball yetarli emas.")
-    user.points -= product.points_price
+    locked_user.points -= product.points_price
     product.stock -= 1
     order = Order(user_id=user.id, product_id=product.id, product_name=product.name, points_spent=product.points_price)
     db.add(order)
