@@ -31,6 +31,8 @@ if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql+asyncpg://", 1)
 elif DATABASE_URL.startswith("postgresql://"):
     DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+asyncpg://", 1)
+# Neon connection strings commonly include sslmode=require; asyncpg uses ssl=require.
+DATABASE_URL = DATABASE_URL.replace("sslmode=require", "ssl=require")
 if not DATABASE_URL:
     DATABASE_URL = "sqlite+aiosqlite:///./ballzone.db"
 
