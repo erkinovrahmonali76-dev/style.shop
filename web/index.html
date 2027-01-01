@@ -74,7 +74,9 @@
         <label>Rasm URL (ixtiyoriy)<input name="image_url" type="url" placeholder="https://..."></label>
         <button class="primary-btn" type="submit">MAHSULOT QO‘SHISH</button>
       </form>
-      <p class="hint">Buyurtmalarni Telegram botdagi /orders buyrug‘i orqali ko‘ring. /approve ID yoki /reject ID bilan boshqaring.</p>
+      <div class="section-heading admin-orders-heading"><div><div class="eyebrow">MIJOZLAR</div><h2>Buyurtmalar</h2></div><button class="buy-btn" id="refreshOrders" type="button">YANGILASH</button></div>
+      <div id="adminOrders" class="history-list"><div class="empty">Buyurtmalar yuklanmoqda...</div></div>
+      <p class="hint">Rad etilgan buyurtmada mijoz ballari avtomatik qaytariladi va mahsulot soni tiklanadi.</p>
     </section>
     <div class="toast" id="toast"></div>
     <footer> BALLZONE <span>·</span> OMAD HAR KUNI SEN TOMONDA </footer>
