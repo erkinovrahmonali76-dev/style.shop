@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b18">
+  <title>BALLZONE</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">B<span>Z</span></div>
+      <div><div class="brand-name">BALLZONE</div><div class="brand-sub">SPIN · COLLECT · REDEEM</div></div>
+      <div class="avatar" id="avatar">BZ</div>
+    </header>
+
+    <section class="balance-card">
+      <div><div class="eyebrow">SENING BALLARING</div><div class="balance"><span id="points">—</span> <small>BALL</small></div></div>
+      <div class="coin">✦</div>
+    </section>
+
+    <section class="hero">
+      <div class="eyebrow">KUNLIK OMAD</div>
+      <h1>Omadingni<br><em>sinab ko‘r.</em></h1>
+      <p>Har kuni aylan. Ball yig‘ va mukofotlarni qo‘lga kirit.</p>
+    </section>
+
+    <section class="wheel-panel">
+      <div class="wheel-wrap">
+        <div class="pointer"></div>
+        <div class="wheel" id="wheel">
+          <div class="wheel-label l1">1</div><div class="wheel-label l3">3</div>
+          <div class="wheel-label l6">6</div><div class="wheel-label l8">8</div>
+          <div class="wheel-label l10">10</div>
+          <div class="wheel-center">BZ</div>
+        </div>
+      </div>
+      <div class="wheel-legend"><span>1 BALL</span><span>3 BALL</span><span>6 BALL</span><span>8 BALL</span><span>10 BALL</span></div>
+      <button class="primary-btn" id="spinBtn">🎡 BARABANNI AYLANTIRISH</button>
+      <div class="hint" id="spinHint">Bugungi bepul aylantirish sizni kutmoqda.</div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="shop">✦ <span>SHOP</span></button>
+      <button class="tab" data-tab="history">◷ <span>TARIX</span></button>
+      <button class="tab" data-tab="profile">◉ <span>PROFIL</span></button>
+      <button class="tab admin-only hidden" data-tab="admin">⚙ <span>ADMIN</span></button>
+    </nav>
+
+    <section class="view" id="shopView">
+      <div class="section-heading"><div><div class="eyebrow">BALL EVAZIGA</div><h2>Mukofotlar do‘koni</h2></div><span class="live-pill">LIVE SHOP</span></div>
+      <div class="products" id="products"><div class="empty">Do‘kon yuklanmoqda...</div></div>
+    </section>
+
+    <section class="view hidden" id="historyView">
+      <div class="section-heading"><div><div class="eyebrow">FAOLIYATING</div><h2>Tarix</h2></div></div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <section class="view hidden" id="profileView">
+      <div class="section-heading"><div><div class="eyebrow">SHAXSIY KABINET</div><h2>Profil</h2></div></div>
+      <div class="profile-card"><div class="profile-avatar" id="profileAvatar">BZ</div><h3 id="profileName">Foydalanuvchi</h3><p id="profileUsername"></p><div class="profile-stats"><div><strong id="profilePoints">0</strong><span>Ball</span></div><div><strong id="profileSpins">0</strong><span>Aylantirish</span></div></div></div>
+    </section>
+
+    <section class="view hidden" id="adminView">
+      <div class="section-heading"><div><div class="eyebrow">BOSHQARUV</div><h2>Admin panel</h2></div></div>
+      <form id="productForm" class="admin-form">
+        <label>Mahsulot nomi<input name="name" required minlength="2" placeholder="Masalan: Kepka"></label>
+        <label>Asosiy narxi (so‘m)<input name="price_uzs" type="number" min="1" required></label>
+        <label>Ball narxi<input name="points_price" type="number" min="1" required></label>
+        <label>Ombordagi soni<input name="stock" type="number" min="0" required></label>
+        <label>Rasm URL (ixtiyoriy)<input name="image_url" type="url" placeholder="https://..."></label>
+        <button class="primary-btn" type="submit">MAHSULOT QO‘SHISH</button>
+      </form>
+      <p class="hint">Buyurtmalarni Telegram botdagi /orders buyrug‘i orqali ko‘ring. /approve ID yoki /reject ID bilan boshqaring.</p>
+    </section>
+    <div class="toast" id="toast"></div>
+    <footer> BALLZONE <span>·</span> OMAD HAR KUNI SEN TOMONDA </footer>
+  </main>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
