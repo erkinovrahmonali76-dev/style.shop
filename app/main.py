@@ -301,3 +301,35 @@ async def admin_add_product(payload: ProductInput, user: User = Depends(current_
     await db.commit()
     await db.refresh(product)
     return product_json(product)
+
+@app.get("/api/admin/orders")
+async def admin_orders(user: User = Depends(current_user), db: AsyncSession = Depends(get_db)):
+    if not is_admin(user.id):
+        raise HTTPException(403, "Faqat admin uchun.")
+    rows = (await db.scalars(select(Order).order_by(Order.id.desc()).limit(100))).all()
+    return [{"id": o.id, "user_id": o.user_id, "product_name": o.product_name,
+             "points_spent": o.points_spent, "status": o.status,
+             "created_at": o.created_at.isoformat()} for o in rows]
+
+@app.post("/api/admin/orders/{order_id}/{decision}")
+async def admin_decide_order(order_id: int, decision: str,
+                             user: User = Depends(current_user), db: AsyncSession = Depends(get_db)):
+    if not is_admin(user.id):
+        raise HTTPException(403, "Faqat admin uchun.")
+    if decision not in {"approve", "reject"}:
+        raise HTTPException(400, "Qaror noto'g'ri.")
+    order = await db.scalar(select(Order).where(Order.id == order_id).with_for_update())
+    if not order or order.status != "pending":
+        raise HTTPException(404, "Kutilayotgan buyurtma topilmadi.")
+    if decision == "approve":
+        order.status = "approved"
+    else:
+        customer = await db.scalar(select(User).where(User.id == order.user_id).with_for_update())
+        product = await db.scalar(select(Product).where(Product.id == order.product_id).with_for_update())
+        if customer:
+            customer.points += order.points_spent
+        if product:
+            product.stock += 1
+        order.status = "rejected"
+    await db.commit()
+    return {"ok": True, "order_id": order.id, "status": order.status}
